@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คุณเป็นนักรับมือความผิดพลาดสายไหน?</title>
+
+<style>
+@font-face {
+  font-family: 'Maaja';
+  src: url('fonts/maaja.ttf') format('truetype');
+}
+
+body {
+  font-family: 'Maaja', sans-serif;
+  background-image: url("images/2.png");
+  background-size: cover;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+img{
+    width:300px;
+    border-radius:10px;
+}
+.container {
+  width: 50%;
+  max-width: 800px;
+  background: transparent;
+  padding-top: 150px;
+}
+
+h1 {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.progress {
+  text-align: center;
+  margin: 22px 0;
+}
+
+.question {
+ 
+  padding-left: 25px;
+  font-weight: bold;
+  font-size: 30px;
+}
+
+
+.question-number {
+  font-size: 40px;
+  font-weight: 800;
+  color: #000;
+}
+
+.answer-btn {
+  
+    width:90%;
+    max-width:800px;
+font-family: 'Maaja', sans-serif;
+font-size: clamp(10px, 2vw, 24px);
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    padding:20px;
+    border-radius:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+  
+}
+
+.answer-btn:hover {
+  background: #c7d2fe;
+}
+
+#result {
+  display: none;
+  text-align: center;
+ 
+}
+
+
+#resultImage {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.result-title {
+  color: #2563eb;
+}
+
+
+</style>
+</head>
+
+
+
+<div class="container">
+
+<br><br><br>
+<h1>คุณเป็นนักรับมือความผิดพลาดสายไหน?</h1>
+
+<div id="quiz" style="font-size: 20px;">
+
+<div id="progress"></div>
+<div id="question" class="question"></div>
+<div id="answers"></div>
+
+</div>
+
+<!-- RESULT (ต้องอยู่ตรงนี้เท่านั้น) -->
+<div id="result" style="display:none; text-align:center;">
+
+<img id="resultImage" src="" alt="Result">
+
+<h2 id="resultTitle" class="result-title"></h2>
+
+<p id="resultDescription"></p>
+<button onclick="downloadOriginalImage()" style="
+  margin-top:15px;
+  padding:12px 18px;
+  font-size:16px;
+  border-radius:15px;
+  border:1px solid rgba(255, 255, 255, 0.3);
+  cursor:pointer;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  color:rgb(12, 6, 6);
+  font-family:'Maaja',sans-serif;
+
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);
+">บันทึกรูปผลลัพธ์</button>
+<button onclick="shareToInstagram()"style="
+  margin-top:15px;
+  padding:12px 18px;
+  font-size:16px;
+  border-radius:15px;
+  border:1px solid rgba(255, 255, 255, 0.3);
+  cursor:pointer;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  color:rgb(12, 6, 6);
+  font-family:'Maaja',sans-serif;
+
+  box-shadow:0 4px 15px rgba(0,0,0,0.15);">แชร์ไป Instagram</button>
+
+
+
+</div>
+
+</div>
+
+
+
+<script>
+/* JS ของคุณเหมือนเดิมได้ */
+</script>
+
+
+
+
+
+
+
+
+
+<script>
+
+const questions = [
+
+{
+        
+question:"เมื่อคุณทำคะแนนสอบได้น้อยกว่าที่คาดหวัง",
+answers:[    
+{text:"รู้สึกแย่และคิดว่าตัวเองไม่เก่งพอ",type:"A"},
+{text:"วิเคราะห์ว่าพลาดตรงไหนและวางแผนแก้ไข",type:"B"},
+{text:"ปล่อยผ่าน ไม่อยากคิดถึงเรื่องนั้น",type:"C"},
+{text:"ขอคำแนะนำจากครูหรือเพื่อนทันที",type:"D"}
+]
+},
+
+{
+question:"เมื่อทำงานกลุ่มผิดพลาดจนส่งผลต่อทีม",
+answers:[
+{text:"โทษตัวเองอยู่หลายวัน",type:"A"},
+{text:"ยอมรับความผิดและช่วยหาทางแก้ไข",type:"B"},
+{text:"พยายามหลีกเลี่ยงการพูดถึงเรื่องนั้น",type:"C"},
+{text:"ขอความร่วมมือจากเพื่อนเพื่อแก้ปัญหา",type:"D"}
+]
+},
+
+{
+question:"หากต้องลองทำสิ่งใหม่ที่มีโอกาสล้มเหลว",
+answers:[
+{text:"ไม่ค่อยกล้าลอง เพราะกลัวผิดพลาด",type:"A"},
+{text:"กล้าลอง เพราะมองว่าเป็นโอกาสเรียนรู้",type:"B"},
+{text:"ลองบ้างไม่ลองบ้าง ขึ้นอยู่กับสถานการณ์",type:"C"},
+{text:"ลองถ้ามีคนช่วยหรือคอยแนะนำ",type:"D"}
+]
+},
+
+{
+question:"เมื่อถูกวิจารณ์เกี่ยวกับผลงาน",
+answers:[
+{text:"รู้สึกเสียใจและเก็บมาคิดมาก",type:"A"},
+{text:"รับฟังและนำไปปรับปรุง",type:"B"},
+{text:"ฟังบ้างไม่ฟังบ้าง",type:"C"},
+{text:"ถามเพิ่มเติมเพื่อเข้าใจและพัฒนาตนเอง",type:"D"}
+]
+},
+
+{
+question:"เมื่อทำผิดซ้ำในเรื่องเดิม",
+answers:[
+{text:"รู้สึกหมดกำลังใจ",type:"A"},
+{text:"พยายามหาวิธีใหม่ในการแก้ปัญหา",type:"B"},
+{text:"คิดว่าเป็นเรื่องปกติ",type:"C"},
+{text:"ขอความช่วยเหลือจากคนที่ทำได้ดีกว่า",type:"D"}
+]
+},
+
+{
+question:"คุณคิดว่าความผิดพลาดคืออะไร?",
+answers:[
+{text:"หลักฐานว่าตนเองยังไม่เก่ง",type:"A"},
+{text:"โอกาสในการเรียนรู้และพัฒนา",type:"B"},
+{text:"เรื่องที่ทุกคนต้องเจออยู่แล้ว",type:"C"},
+{text:"สิ่งที่ควรแก้ไขร่วมกับผู้อื่น",type:"D"}
+]
+},
+
+{
+question:"หลังจากล้มเหลวครั้งใหญ่ คุณมักจะ...",
+answers:[
+{text:"ใช้เวลานานกว่าจะกลับมามีกำลังใจ",type:"A"},
+{text:"กลับมาสู้ใหม่พร้อมบทเรียนที่ได้รับ",type:"B"},
+{text:"ลืมมันแล้วเดินหน้าต่อ",type:"C"},
+{text:"พูดคุยกับคนรอบข้างเพื่อฟื้นกำลังใจ",type:"D"}
+]
+},
+
+{
+question:"เวลามีคนอื่นทำผิดพลาด",
+answers:[
+{text:"เข้าใจ เพราะตนเองก็เคยผิดพลาด",type:"A"},
+{text:"ช่วยเขาวิเคราะห์และพัฒนา",type:"B"},
+{text:"มองว่าเป็นเรื่องธรรมดา",type:"C"},
+{text:"สนับสนุนและให้กำลังใจ",type:"D"}
+]
+},
+
+{
+question:"เมื่อคุณเห็นเพื่อนประสบความสำเร็จในสิ่งที่คุณเคยล้มเหลว",
+answers:[
+{text:"รู้สึกว่าตัวเองด้อยกว่า",type:"A"},
+{text:"ใช้เป็นแรงบันดาลใจในการพัฒนาตนเอง",type:"B"},
+{text:"ไม่คิดอะไรมาก ต่างคนต่างเส้นทาง",type:"C"},
+{text:"ขอคำแนะนำหรือเรียนรู้จากเพื่อนคนนั้น",type:"D"}
+]
+},
+
+{
+question:"หากคุณได้รับโอกาสให้แก้ไขงานที่เคยทำผิดพลาด",
+answers:[
+{text:"กังวลว่าจะผิดพลาดอีกครั้ง",type:"A"},
+{text:"มองว่าเป็นโอกาสที่ดีในการพัฒนาผลงาน",type:"B"},
+{text:"ทำไปตามหน้าที่ ไม่ได้คาดหวังมากนัก",type:"C"},
+{text:"ปรึกษาผู้อื่นก่อนเพื่อให้ทำได้ดีขึ้น",type:"D"}
+]
+},
+
+{
+question:"ข้อใดใกล้เคียงกับแนวคิดของคุณมากที่สุด",
+answers:[
+{text:"ความผิดพลาดทำให้ฉันรู้สึกไม่มั่นใจในตัวเอง",type:"A"},
+{text:"ความผิดพลาดคือครูที่ดีที่สุด",type:"B"},
+{text:"ความผิดพลาดเป็นเรื่องธรรมดาของชีวิต",type:"C"},
+{text:"ความผิดพลาดแก้ไขได้ด้วยความร่วมมือ",type:"D"}
+]
+}
+
+];
+
+let currentQuestion = 0;
+
+let scores = {
+A:0,
+B:0,
+C:0,
+D:0
+};
+
+function loadQuestion(){
+
+const q = questions[currentQuestion];
+
+document.getElementById("progress").innerHTML =
+`ข้อ ${currentQuestion+1} / ${questions.length}`;
+
+document.getElementById("question").innerText =
+q.question;
+
+const answersDiv = document.getElementById("answers");
+
+answersDiv.innerHTML = "";
+
+q.answers.forEach(answer=>{
+
+const btn = document.createElement("button");
+
+btn.className = "answer-btn";
+
+btn.innerText = answer.text;
+
+btn.onclick = ()=>{
+
+scores[answer.type]++;
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}else{
+showResult();
+}
+
+};
+
+answersDiv.appendChild(btn);
+
+});
+
+}
+function showResult(){
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.body.style.backgroundImage = "none";   // 👈 เพิ่มตรงนี้
+    document.body.style.background = "#ffffff";      // 👈 เพิ่มตรงนี้
+
+    let resultType = Object.keys(scores).reduce((a,b)=>
+        scores[a] > scores[b] ? a : b
+    );
+    const results = {
+
+        A:{
+            title:"",
+            desc:"",
+            image:"images/TheSelf-Critic.png"
+        },
+
+        B:{
+            title:"",
+            desc:"",
+            image:"images/TheGrowthSeeker.png"
+        },
+
+        C:{
+            title:"",
+            desc:"",
+            image:"images/TheEasyMover.png"
+        },
+
+        D:{
+            title:"",
+            desc:"",
+            image:"images/TheCollaborator.png"
+        }
+
+    };
+
+    document.getElementById("resultImage").src =
+        results[resultType].image;
+
+    document.getElementById("resultTitle").innerText =
+        results[resultType].title;
+
+    document.getElementById("resultDescription").innerText =
+        results[resultType].desc;
+}function downloadOriginalImage() {
+    const img = document.getElementById("resultImage");
+    const imageUrl = img.src;
+
+    const a = document.createElement("a");
+    a.href = imageUrl;
+    a.download = imageUrl.split("/").pop(); // ใช้ชื่อไฟล์จริง
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+loadQuestion()
+function shareToInstagram() {
+    const img = document.getElementById("resultImage");
+    const imageUrl = img.src;
+
+    // 1) ดาวน์โหลดไฟล์ต้นฉบับ
+    const a = document.createElement("a");
+    a.href = imageUrl;
+    a.download = imageUrl.split("/").pop();
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // 2) เปิด Instagram
+    setTimeout(() => {
+        window.open("https://www.instagram.com/", "_blank");
+    }, 500);
+
+    alert("บันทึกรูปแล้ว → เปิด Instagram เพื่อโพสต์");
+}
+</script>
+
+</body></body>
+</html>
